@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>인재양성과정 리더십 유형 테스트</title>
+<style>
+  :root{--max-w:760px;--accent:#1565c0}
+  html,body{height:100%;margin:0;padding:0;background:#f3f6fb;color:#0b1a2b;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans KR',Arial}
+  .wrap{max-width:var(--max-w);margin:18px auto;padding:16px}
+  .card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 8px 24px rgba(12,23,40,0.06)}
+  h1{margin:0 0 6px;font-size:1.25rem}
+  p.lead{margin:0 0 14px;color:#475569}
+  form{display:flex;flex-direction:column;gap:12px}
+  .question{padding:12px;border-radius:10px;border:1px solid #eef4fb;background:linear-gradient(180deg,#fff,#fbfdff)}
+  .qtext{margin:0 0 8px;font-size:0.98rem}
+  .scale{display:flex;gap:8px;flex-wrap:wrap}
+  .scale label{flex:1 1 48%;min-width:48px;background:#f1f7ff;border-radius:8px;padding:8px;text-align:center;cursor:pointer;border:1px solid transparent}
+  .scale input{display:none}
+  .scale input:checked + span{background:var(--accent);color:#fff;border-radius:6px;padding:6px 8px;display:inline-block}
+  .scale span{display:inline-block;width:100%}
+  .actions{display:flex;gap:10px;align-items:center;margin-top:6px}
+  button.primary{flex:1;padding:12px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:700}
+  button.ghost{padding:12px;border-radius:10px;border:1px solid #dfeafc;background:#fff;color:#0b1726}
+  footer{margin-top:12px;text-align:center;color:#64748b;font-size:0.86rem}
+  @media(min-width:700px){.scale label{flex:0 0 auto;width:64px}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>인재양성과정 리더십 유형 테스트</h1>
+      <p class="lead">아래 각 문항에 대해 가장 가까운 숫자(1~5)를 선택하세요. 완료 후 결과는 새 창에서 표시됩니다. 모바일에 최적화되어 있습니다.</p>
+
+      <form id="testForm">
+        <div id="questions"></div>
+        <div class="actions">
+          <button type="submit" class="primary">결과 보기</button>
+          <button type="button" class="ghost" id="resetBtn">다시하기</button>
+        </div>
+      </form>
+      <footer>테스트 제공: Multicampus</footer>
+    </div>
+  </div>
+
+<script>
+const questions = [
+"1. 나는 업무를 시작할 때 명확한 목표와 기한을 설정하려 한다.",
+"2. 당장 실행 가능한 방법을 우선적으로 찾는 편이다.",
+"3. 빠르게 결과를 만들어내는 것에 만족감을 느낀다.",
+"4. 실행력이 떨어지는 팀원에게 직접적인 피드백을 주는 것이 필요하다고 생각한다.",
+"5. 업무의 완성도보다 마감 내 결과물을 제출하는 것이 중요하다.",
+"6. 회의나 의사결정에서 빠르게 결론을 내는 것을 선호한다.",
+"7. 업무 중 팀원들에게 명확한 지시와 기대치를 전달하려 노력한다.",
+"8. 목표 달성을 위해 다소 무리한 추진도 감수하는 편이다.",
+"9. 문제가 생기면 감정보다 해결책을 먼저 찾는다.",
+"10. 내가 나서서 일을 진두지휘할 때 팀의 성과가 높아지는 경우가 많다.",
+
+"11. 나는 동료들과의 관계가 업무만큼 중요하다고 생각한다.",
+"12. 같이 일하는 사람들의 분위기나 감정을 민감하게 살핀다.",
+"13. 혼자보다 함께 일할 때 동기부여가 더 잘 된다.",
+"14. 갈등이 생겼을 때 감정적 충돌을 줄이기 위해 중재자 역할을 맡는다.",
+"15. 감사 인사나 격려의 말을 자주 전하는 편이다.",
+"16. 회의나 대화 중 사람들의 말하지 않은 뉘앙스까지 파악하려 한다.",
+"17. 갈등이 생기면 관계를 해치지 않도록 조심스럽게 접근한다.",
+"18. 팀의 소통 분위기를 부드럽게 만드는 데 신경을 쓴다.",
+"19. 팀 내 분위기나 팀원 간 관계를 더 좋게 만들기 위한 행동을 자주 한다.",
+"20. 팀원들이 편안하게 느끼도록 정서적 분위기를 조성하려 한다.",
+
+"21. 업무를 시작하기 전에 전체 흐름과 계획을 먼저 세운다.",
+"22. 장기 일정을 스스로 정리해두는 편이다.",
+"23. 갑작스러운 요청보다는 미리 계획된 일정 내 일을 선호한다.",
+"24. 업무의 우선순위를 정리해서 실천하려 노력한다.",
+"25. 어떤 일을 할 때 그 이유와 배경을 먼저 이해하려 한다.",
+"26. 일을 시작하기 전에 전체 구조와 흐름을 먼저 설계한다.",
+"27. 반복되는 문제를 시스템적으로 해결하려는 편이다.",
+"28. 회의나 업무 프로세스를 정형화하고 표준을 만드는 걸 선호한다.",
+"29. 팀원들이 업무를 혼란없이 따라올 수 있도록 체계를 만든다.",
+"30. 감에 의존하기보다는 데이터와 구조에 기반한 판단을 선호한다.",
+
+"31. 새로운 시도나 도전을 통해 배우는 데 가치를 둔다.",
+"32. 실수를 하더라도 그 안에서 배울 점을 찾으려고 한다.",
+"33. 실패보다 배움의 기회를 놓치는 것을 더 두려워한다.",
+"34. 반복적인 업무보다 배움이 있는 과제를 선호한다.",
+"35. 평소 다양한 정보나 지식에 호기심을 가지는 편이다.",
+"36. 팀원에게 바로 답을 주기보다는 스스로 생각해보도록 질문한다.",
+"37. 대화할 때 판단 없이 먼저 경청하려고 노력한다.",
+"38. 팀원 개개인의 성장 목표에 관심이 많다.",
+"39. 단기 성과보다 장기적 역량 개발을 중히 여긴다.",
+"40. [함께 성장하자]는 메시지를 자주 팀원에게 전달한다."
+];
+
+// 동적 생성
+const qwrap = document.getElementById('questions');
+questions.forEach((txt, idx) => {
+  const qi = document.createElement('div'); qi.className='question';
+  const qn = document.createElement('p'); qn.className='qtext'; qn.textContent = txt;
+  const scale = document.createElement('div'); scale.className='scale';
+  for (let v=1; v<=5; v++){
+    const id = `q${idx+1}_v${v}`;
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type='radio'; input.name=`q${idx+1}`; input.value = v; input.id = id;
+    const span = document.createElement('span'); span.textContent = v;
+    label.appendChild(input); label.appendChild(span);
+    scale.appendChild(label);
+  }
+  qi.appendChild(qn); qi.appendChild(scale); qwrap.appendChild(qi);
+});
+
+// 리셋
+document.getElementById('resetBtn').addEventListener('click', ()=>{document.getElementById('testForm').reset();window.scrollTo({top:0,behavior:'smooth'});});
+
+// 제출 -> 새 창으로 결과
+document.getElementById('testForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const scores = [];
+  for (let i=1;i<=40;i++){
+    const val = document.querySelector(`input[name=q${i}]:checked`);
+    if (!val){ alert(`${i}번 문항에 답해주세요.`); val && val.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+    scores.push(Number(val.value));
+  }
+
+  const sum = (arr,s,e)=>arr.slice(s-1,e).reduce((a,b)=>a+b,0);
+  const cats = {
+    Achiever: sum(scores,1,10),
+    Collaborator: sum(scores,11,20),
+    Planner: sum(scores,21,30),
+    Learner: sum(scores,31,40)
+  };
+
+  const entries = Object.entries(cats).map(([k,v])=>({k,v}));
+  entries.sort((a,b)=>b.v-a.v);
+
+  const top = entries[0];
+
+  const w = window.open('','_blank');
+  if(!w){alert('팝업 차단됨. 팝업 허용 후 시도하세요.');return}
+
+  const resHTML = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>결과 - 인재양성과정</title>
+  <style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans KR',Arial;margin:0;background:#f5f7fb;color:#061226}
+  .wrap{max-width:760px;margin:18px auto;padding:18px}
+  .card{background:#fff;padding:18px;border-radius:12px;box-shadow:0 10px 30px rgba(10,20,30,0.06)}
+  h1{margin:0 0 8px;font-size:1.2rem}
+  .type{display:inline-block;padding:10px 12px;border-radius:10px;background:linear-gradient(90deg,#e6f0ff,#f8fbff);color:#0b63a8;font-weight:800}
+  table{width:100%;border-collapse:collapse;margin-top:12px}
+  td,th{padding:10px;border-bottom:1px solid #f1f5f9;text-align:left}
+  .bar{height:12px;background:#eef6ff;border-radius:8px;overflow:hidden}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,#1e73be,#6bb0ff)}
+  button{margin-top:14px;padding:10px 12px;border-radius:10px;border:0;background:#1565c0;color:#fff;font-weight:700}
+  .desc{margin-top:12px;color:#334155}
+  </style></head><body>
+  <div class="wrap"><div class="card">
+  <h1>당신의 리더십 타입은?</h1>
+  <div class="type">${top.k} (${top.v}점)</div>
+  <p class="desc">상세 점수와 순위를 아래에서 확인하세요.</p>
+  <table><thead><tr><th>순위</th><th>유형</th><th>점수</th><th>시각화</th></tr></thead><tbody>
+  ${entries.map((e,i)=>`<tr><td>${i+1}</td><td>${e.k}</td><td>${e.v}</td><td><div class="bar"><i style="width:${Math.round(e.v/40*100)}%"></i></div></td></tr>`).join('')}
+  </tbody></table>
+  <div class="desc"><h3>유형 해설</h3>
+  <ul>
+  <li><strong>Achiever</strong>: 목표지향적, 실행력 중심. 빠른 의사결정과 추진력이 장점입니다.</li>
+  <li><strong>Collaborator</strong>: 관계중심, 팀 분위기와 소통을 중요시합니다.</li>
+  <li><strong>Planner</strong>: 체계적·계획적, 과정과 시스템을 만드는 데 강합니다.</li>
+  <li><strong>Learner</strong>: 학습·성장 지향, 변화와 학습을 통한 역량 강화를 선호합니다.</li>
+  </ul></div>
+  </div></div></body></html>`;
+
+  w.document.open(); w.document.write(resHTML); w.document.close();
+});
+</script>
+</body>
+</html>
